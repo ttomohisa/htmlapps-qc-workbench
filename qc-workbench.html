@@ -98,6 +98,21 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+    @media (max-width: 440px) {
+      header .brand-name {
+        display: block;
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      header .brand-name > #brandName {
+        display: inline;
+        white-space: normal;
+        overflow: visible;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1497,7 +1512,7 @@
   (() => {
     'use strict';
     const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"QC Workbench","nameJa":"QC Workbench / QC七つ道具","slug":"qc-workbench","version":"1.0.1","description":"Inspect local quality-control datasets before building Pareto charts, histograms, control charts, and other QC analyses.","descriptionJa":"現場データを読み込み、QC七つ道具で分析するためのデータ準備ワークスペースです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-qc-workbench"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-24T22:25:43.0520526Z","app":{"name":"QC Workbench","slug":"qc-workbench","version":"1.0.1"},"dependencies":[]};
+    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-24T23:29:34.8539092Z","app":{"name":"QC Workbench","slug":"qc-workbench","version":"1.0.1"},"dependencies":[]};
     // Keep the template's generic embedded-asset API available even when this milestone has no dependencies.
     const assetBundle = {"schemaVersion":2,"dependencies":{}};
     const blobUrls = new Set();
