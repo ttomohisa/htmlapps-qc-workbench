@@ -45,7 +45,13 @@ test('Cloudflare preview isolates PR code from credentials and keeps paired clea
  assert.match(deploy,/CLOUDFLARE_API_TOKEN/);
  assert.match(deploy,/CLOUDFLARE_ACCOUNT_ID/);
  assert.match(deploy,/needs\.deploy\.outputs\.preview_url/);
- assert.match(cleanup,/pull_request_target:/);
+ const signal=read('.github/workflows/preview-closed.yml');
+ assert.match(signal,/pull_request:\s*branches:/);
+ assert.match(signal,/types:\s*\[closed\]/);
+ assert.doesNotMatch(signal,/secrets\.|checkout@/);
+ assert.match(cleanup,/workflow_run:/);
+ assert.match(cleanup,/workflow_dispatch:/);
+ assert.doesNotMatch(cleanup,/pull_request_target:/);
  assert.match(cleanup,/closed/);
  assert.match(cleanup,/ref: \$\{\{ github\.workflow_sha \}\}/);
  assert.doesNotMatch(cleanup,/ref: .*pull_request\.head/);
