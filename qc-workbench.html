@@ -47,6 +47,57 @@
     @media(max-width:920px){.analysis-layout{grid-template-columns:180px minmax(0,1fr)}.analysis-sidebar{top:116px}.analysis-settings-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-builder{grid-template-columns:repeat(2,minmax(0,1fr))}.fishbone-layout{grid-template-columns:180px minmax(0,1fr)}.column-review-head,.column-review-row{grid-template-columns:minmax(150px,1fr) 140px 64px 64px}}
     @media(max-width:700px){.main{padding-bottom:92px}.workflow-nav{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));z-index:45;margin:0;padding:4px;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.14)}.workflow-nav a{display:grid;gap:1px;min-height:48px;padding:4px 3px;font-size:9px}.workflow-nav svg{width:17px;height:17px;margin:auto}.column-review-head{display:none}.column-review-body{max-height:250px}.column-review-row{grid-template-columns:minmax(0,1fr) 120px auto auto;gap:6px;padding:6px 9px}.column-review-stat{min-width:34px}.column-review-stat span{display:block;font-size:8px;color:var(--muted)}.column-review-name{font-size:11px}.analysis-layout{display:flex;flex-direction:column}.analysis-sidebar{order:1;position:static;width:100%;max-height:none;overflow:visible}.analysis-settings{order:2;width:100%}.chart-card{order:3;width:100%}.analysis-list{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.analysis-card{flex:0 0 176px}.analysis-settings-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-settings-primary .analysis-help{font-size:10px}.filter-builder{grid-template-columns:1fr 1fr}.chart-stage{min-height:300px}.chart-stage>svg{min-width:520px}.fishbone-layout{display:flex;flex-direction:column}.fishbone-sidebar{position:static;width:100%}.fishbone-list{display:flex;overflow:auto}.fishbone-list-button{flex:0 0 176px}.fishbone-preview-card,.fishbone-editor{width:100%}.fishbone-category-list{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}.report-options{display:grid}.report-actions{display:grid}.report-actions button{width:100%}.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 12px 12px}.summary-item{padding:8px}.summary-item strong{font-size:13px}.dataset-head{padding:13px}.dataset-actions{margin-top:9px}.data-preview-disclosure .table-wrap{max-height:240px}}
     @media(max-width:430px){.project-content-summary{display:inline-flex;white-space:normal}.analysis-settings-primary{grid-template-columns:1fr 1fr}.filter-builder{grid-template-columns:1fr}.filter-builder .field,.filter-builder .full{grid-column:1}.column-review-row{grid-template-columns:minmax(0,1fr) 112px}.column-review-stat{display:none}.summary-grid{grid-template-columns:1fr 1fr}.chart-actions{width:100%}.chart-actions button{flex:1}.report-heading-row{display:block}.project-content-summary{margin-top:3px}}
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -61,9 +112,9 @@
           <p class="brand-meta" data-i18n="headerMeta">現場データをQC分析につなげる</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="language-button" id="languageButton" type="button" aria-label="Switch language">EN</button>
-        <button class="icon-button header-icon-button" id="helpButton" type="button" aria-label="使い方と注意事項" data-i18n-aria="helpTitle" data-i18n-title="helpTitle" title="使い方と注意事項">
+      <div class="header-actions" data-bk-actions>
+        <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button class="icon-button header-icon-button" id="helpButton" type="button" aria-label="使い方と注意事項" data-i18n-aria="helpTitle" data-i18n-title="helpTitle" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
@@ -292,7 +343,7 @@
     <div class="dialog-actions"><button class="secondary-btn" id="cancelPaste" type="button" data-i18n="cancel">キャンセル</button><button class="primary-btn" id="importPaste" type="button" data-i18n="loadTable">この表を読み込む</button></div>
   </dialog>
 
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="icon-btn" id="closeHelp" type="button" aria-label="閉じる" data-i18n-aria="close">×</button></div>
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
@@ -1446,7 +1497,7 @@
   (() => {
     'use strict';
     const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"QC Workbench","nameJa":"QC Workbench / QC七つ道具","slug":"qc-workbench","version":"1.0.1","description":"Inspect local quality-control datasets before building Pareto charts, histograms, control charts, and other QC analyses.","descriptionJa":"現場データを読み込み、QC七つ道具で分析するためのデータ準備ワークスペースです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-qc-workbench"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-10-08T11:26:49.3739844Z","app":{"name":"QC Workbench","slug":"qc-workbench","version":"1.0.1"},"dependencies":[]};
+    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-24T22:25:43.0520526Z","app":{"name":"QC Workbench","slug":"qc-workbench","version":"1.0.1"},"dependencies":[]};
     // Keep the template's generic embedded-asset API available even when this milestone has no dependencies.
     const assetBundle = {"schemaVersion":2,"dependencies":{}};
     const blobUrls = new Set();
