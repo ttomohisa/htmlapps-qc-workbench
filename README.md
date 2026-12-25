@@ -192,3 +192,7 @@ Licensed under the [MIT License](LICENSE).
 Same-repository pull requests run `npm test`, build the standalone variants, and deploy a Cloudflare preview using the standard template workflow. PR-close cleanup removes that preview. Existing repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are required; a missing configuration produces a workflow notice rather than a preview URL. No production deployment is performed by these PR workflows.
 
 The numerical regression fixtures in `tests/fixtures/` are synthetic. They check existing formulas against independent reference values; control limits are not specification limits or a compliance determination.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.

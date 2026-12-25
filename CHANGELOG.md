@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## v1.0.1 — 2026-10-08
 
 - Prevent stale file/project reads and errors from replacing newer input; retain original bytes for encoding changes.
