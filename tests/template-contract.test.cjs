@@ -30,7 +30,13 @@ test('header follows canonical htmlapps-template structure', () => {
   assert.match(template, /<header class=["']app-header["']>/);
   assert.match(template, /<div class=["']brand-mark["'] aria-hidden=["']true["']>\s*<img id=["']appBrandIcon["']/s);
   assert.match(template, /<div class=["']brand-copy["']>/);
-  assert.match(template, /class=["']version-badge["'] id=["']versionBadge["']/);
+  const header = template.match(/<header class="app-header">[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(header, /version-badge|versionBadge|<!--BK:VERSION-->/);
+  const footer = template.match(/<footer data-bk-footer>[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /<span>v<!--BK:VERSION--><\/span>/);
+  assert.match(footer, /<!--BK:LICENSE-->/);
+  const about = template.match(/<details [^>]*data-bk-about>[\s\S]*?<dd>(.*?)<\/dd>/);
+  assert.equal(about[1], '<!--BK:VERSION-->');
   assert.match(template, /class=["']brand-meta["']/);
   assert.match(template, /class=["']language-button["'] id=["']languageButton["']/);
   assert.match(template, /class=["']icon-button header-icon-button["'] id=["']helpButton["']/);
